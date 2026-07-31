@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codemote-Whisper</title>
+    <link rel="stylesheet" href="overlay.css">
+    <link rel="stylesheet" href="control.css">
+  </head>
+  <body class="control-body">
+    <main class="app-frame">
+      <header class="app-header">
+        <div class="brand-lockup">
+          <div class="window-controls" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </div>
+          <img class="brand-mark" src="icons/icon128.png" alt="">
+          <div>
+            <h1>Codemote-Whisper</h1>
+            <p>LOCAL DUAL-LANGUAGE CAPTURE</p>
+          </div>
+        </div>
+        <div class="header-tools">
+          <span id="servicePill" class="service-pill is-idle">
+            <i></i>
+            <span id="servicePillText">等待开始</span>
+          </span>
+          <nav class="panel-tabs" aria-label="功能导航">
+            <button class="panel-tab is-active" type="button" data-panel="live" aria-selected="true" aria-label="实时字幕" title="实时字幕">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/>
+              </svg>
+              <span class="sr-only">实时</span>
+            </button>
+            <button class="panel-tab" type="button" data-panel="captions" aria-selected="false" aria-label="完整字幕" title="完整字幕">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>
+                <path d="M7 9h10M7 13h7"/>
+              </svg>
+              <span class="sr-only">字幕</span>
+            </button>
+            <button class="panel-tab" type="button" data-panel="settings" aria-selected="false" aria-label="设置" title="设置">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M7 14v6"/>
+              </svg>
+              <span class="sr-only">设置</span>
+            </button>
+            <button id="logNavButton" class="panel-tab" type="button" data-panel="logs" aria-selected="false" aria-label="运行日志" title="运行日志">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h9l4 4v14H6z"/>
+                <path d="M14 3v5h5M9 12h6M9 16h6"/>
+              </svg>
+              <span class="sr-only">日志</span>
+              <span class="alert-dot" aria-hidden="true"></span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <div class="view-stack">
+        <section class="app-view is-active" data-view="live">
+          <div class="playbook-layout">
+            <section class="surface-card session-card">
+              <div class="session-heading">
+                <div>
+                  <span class="section-kicker">SYSTEM AUDIO PLAYBOOK</span>
+                  <h2 id="statusTitle">准备捕获系统音频</h2>
+                  <p id="statusDetail">选择整个屏幕，并共享系统音频。</p>
+                </div>
+                <span id="elapsedTime" class="elapsed-time">00:00</span>
+              </div>
+
+              <div class="pipeline-strip" aria-label="处理状态">
+                <div id="sourceNode" class="pipeline-item">
+                  <span class="pipeline-dot"></span>
+                  <div>
+                    <strong>01 · INPUT</strong>
+                    <small>系统音频 · 48 kHz</small>
+                  </div>
+                </div>
+                <div class="pipeline-divider" aria-hidden="true"></div>
+                <div id="asrNode" class="pipeline-item">
+                  <span class="pipeline-dot"></span>
+                  <div>
+                    <strong>02 · LISTEN</strong>
+                    <small>Distil-Whisper</small>
+                  </div>
+                </div>
+                <div class="pipeline-divider" aria-hidden="true"></div>
+                <div id="translationNode" class="pipeline-item">
+                  <span class="pipeline-dot"></span>
+                  <div>
+                    <strong>03 · TRANSLATE</strong>
+                    <small>HY-MT 1.8B</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="audio-meter" aria-label="实时音量">
+                <span>音量</span>
+                <div class="meter-track"><i id="meterBar"></i></div>
+                <output id="meterValue">-- dB</output>
+              </div>
+
+              <div class="preview-heading">
+                <span>最近字幕 · PLAY-BY-PLAY</span>
+                <span class="preview-note">完整内容在“字幕”中</span>
+              </div>
+              <div id="liveCaptions" class="caption-surface live-caption-surface"></div>
+            </section>
+
+            <aside class="playbook-sidebar">
+              <section class="match-status-card">
+                <span class="section-kicker">MATCH STATUS</span>
+                <h2>等待下一段信号</h2>
+                <p>开始后，最新字幕会按时间轴形成可回看的“语言回放”。</p>
+                <div class="capture-ready" aria-label="采集状态">
+                  <i></i><i></i><i></i><strong>CAPTURE READY</strong>
+                </div>
+              </section>
+
+              <section class="surface-card session-check-card">
+                <div class="content-card-heading">
+                  <div>
+                    <span class="section-kicker">SESSION CHECK</span>
+                    <h2>开局前确认</h2>
+                  </div>
+                </div>
+                <dl class="session-check-list">
+                  <div><dt>系统音频路由</dt><dd>已就绪</dd></div>
+                  <div><dt>英文识别</dt><dd>Distil-Whisper</dd></div>
+                  <div><dt>中文翻译</dt><dd>HY-MT 1.8B</dd></div>
+                </dl>
+                <div class="primary-actions">
+                  <button id="startButton" class="button button-primary" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="4"/>
+                      <circle cx="12" cy="12" r="8"/>
+                    </svg>
+                    开始捕获
+                  </button>
+                  <button id="stopButton" class="button button-secondary button-square" type="button" disabled title="停止">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="7" y="7" width="10" height="10" rx="2"/>
+                    </svg>
+                  </button>
+                  <button id="pipButton" class="button button-secondary pip-action" type="button" title="打开悬浮字幕">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="3"/>
+                      <rect x="12" y="11" width="6" height="5" rx="1"/>
+                    </svg>
+                    悬浮字幕
+                  </button>
+                </div>
+                <div class="shortcut-strip" aria-label="快捷入口">
+                  <button type="button" data-panel="live">实时 · 捕获</button>
+                  <button type="button" data-panel="captions">字幕 · 回看</button>
+                  <button type="button" data-panel="settings">设置 · 连接</button>
+                </div>
+              </section>
+            </aside>
+          </div>
+          <p id="captureHint" class="view-hint">请选择共享来源，并启用音频共享。</p>
+        </section>
+
+        <section class="app-view" data-view="captions" hidden>
+          <section class="surface-card transcript-card">
+            <div class="content-card-heading">
+              <div>
+                <span class="section-kicker">TRANSCRIPT</span>
+                <h2>逐段原文与翻译</h2>
+              </div>
+              <span class="soft-badge">EN → 中文</span>
+            </div>
+            <p class="section-description">停留底部时自动跟随最新字幕；向上查看历史时固定当前阅读位置。</p>
+            <div id="controlCaptions" class="caption-surface control-caption-surface"></div>
+          </section>
+          <button id="historyFollowButton" class="history-follow-button" type="button" hidden>
+            ↓ 查看最新
+          </button>
+        </section>
+
+        <section class="app-view" data-view="settings" hidden>
+          <section class="surface-card settings-card">
+            <div class="content-card-heading">
+              <div>
+                <span class="section-kicker">SETTINGS</span>
+                <h2>连接与显示</h2>
+              </div>
+              <span class="soft-badge">本机数据</span>
+            </div>
+            <div class="settings-grid">
+              <label class="field field-wide">
+                <span>WebSocket 地址</span>
+                <input id="wsUrlInput" type="url" spellcheck="false">
+              </label>
+              <label class="field">
+                <span>原文语言</span>
+                <select id="sourceLanguageSelect">
+                  <option value="en">English</option>
+                  <option value="auto">自动检测</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>翻译语言</span>
+                <select id="targetLanguageSelect">
+                  <option value="zh-CN">简体中文</option>
+                  <option value="zh-TW">繁體中文</option>
+                </select>
+              </label>
+              <label class="field field-wide">
+                <span>字幕字号 <output id="fontSizeValue">24px</output></span>
+                <input id="fontSizeInput" type="range" min="18" max="36" step="1">
+              </label>
+              <label class="field field-wide">
+                <span>悬浮窗透明度 <output id="pipOpacityValue">92%</output></span>
+                <input id="pipOpacityInput" type="range" min="45" max="100" step="5">
+              </label>
+              <div class="field field-wide">
+                <span>显示内容</span>
+                <div class="toggle-row">
+                  <label class="toggle-option">
+                    <input id="showOriginalInput" type="checkbox">
+                    <span>原文</span>
+                  </label>
+                  <label class="toggle-option">
+                    <input id="showTranslationInput" type="checkbox">
+                    <span>翻译</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="privacy-note">
+              <span class="privacy-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Local-first</strong>
+                <p>默认发送到本机 127.0.0.1；改用远程地址时，音频会发送到该服务器。</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="app-view" data-view="logs" hidden>
+          <details id="diagnosticLog" class="surface-card log-card" open>
+            <summary class="content-card-heading">
+              <div>
+                <span class="section-kicker">DIAGNOSTICS</span>
+                <h2>运行日志</h2>
+              </div>
+              <span id="logSummary" class="soft-badge">0 条</span>
+            </summary>
+            <div class="log-content">
+              <div class="log-toolbar">
+                <span>采集、音频轨道与 WebSocket</span>
+                <div>
+                  <button id="copyLogButton" type="button">复制</button>
+                  <button id="clearLogButton" type="button">清空</button>
+                </div>
+              </div>
+              <pre id="logOutput" class="log-output">尚无运行日志。</pre>
+              <p class="log-note">模型端日志仍显示在 WhisperLiveKit 启动窗口中。</p>
+            </div>
+          </details>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="control.mjs"></script>
+  </body>
+</html>

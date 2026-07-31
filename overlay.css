@@ -1,0 +1,324 @@
+.caption-surface {
+  --caption-font-size: 24px;
+  min-height: 142px;
+  color: inherit;
+}
+
+.caption-empty {
+  display: grid;
+  min-height: 142px;
+  place-items: center;
+  color: #919196;
+  font-size: 13px;
+  text-align: center;
+}
+
+.caption-segment {
+  position: relative;
+  padding: 13px 0 15px 17px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.caption-segment:last-child {
+  border-bottom: 0;
+}
+
+.caption-segment.is-live::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: #d5d5d7;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+}
+
+.caption-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: #85858a;
+  font-size: max(12px, calc(var(--caption-font-size) * 0.46));
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.speaker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b9b9bd;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+}
+
+.language-tag {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.caption-original {
+  color: #202023;
+  font-size: var(--caption-font-size);
+  font-weight: 520;
+  letter-spacing: -0.012em;
+  line-height: 1.42;
+}
+
+.caption-translation {
+  margin-top: 7px;
+  color: #68686d;
+  font-size: calc(var(--caption-font-size) * 0.72);
+  font-weight: 430;
+  line-height: 1.55;
+}
+
+.caption-pending {
+  margin-top: 7px;
+  color: #99999e;
+  font-size: calc(var(--caption-font-size) * 0.62);
+}
+
+.pip-body {
+  margin: 0;
+  overflow: hidden;
+  background: rgba(12, 12, 13, var(--pip-opacity, 0.9));
+  color: #f3f3f4;
+  font-family:
+    Inter, "SF Pro Display", "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.pip-shell {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+}
+
+.pip-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 7, 8, var(--pip-opacity, 0.9));
+  color: #a3a3a8;
+  font-size: 12px;
+}
+
+.pip-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d8d8da;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07);
+}
+
+.pip-title {
+  color: #eeeeef;
+  font-weight: 650;
+}
+
+.pip-status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pip-toolbar-spacer {
+  flex: 1;
+}
+
+.pip-history-badge {
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  padding: 4px 7px;
+  color: #8f8f94;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.pip-opacity-control {
+  display: grid;
+  grid-template-columns: auto 72px 31px;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: #96969b;
+  font-size: 10px;
+}
+
+.pip-opacity-control input {
+  width: 72px;
+  margin: 0;
+  accent-color: #d8d8da;
+}
+
+.pip-opacity-control output {
+  color: #bdbdc0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.pip-toolbar button {
+  display: grid;
+  width: 28px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d0d0d2;
+  cursor: pointer;
+  font: inherit;
+}
+
+.pip-caption-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 16px 14px 22px;
+  scroll-behavior: smooth;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+  scrollbar-width: thin;
+}
+
+.pip-caption-scroll::-webkit-scrollbar {
+  display: block;
+  width: 7px;
+}
+
+.pip-caption-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pip-caption-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  background-clip: padding-box;
+}
+
+.pip-caption-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+  background-clip: padding-box;
+}
+
+.pip-body .caption-empty {
+  min-height: calc(100vh - 48px);
+  color: #85858a;
+  font-size: 15px;
+}
+
+.pip-body .caption-segment {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.pip-body .caption-original {
+  color: #f3f3f4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.pip-body .caption-translation {
+  color: #a3a3a8;
+}
+
+.pip-body .caption-meta {
+  color: #808085;
+}
+
+.pip-body .caption-pending {
+  color: #76767b;
+}
+
+.pip-caption-surface .caption-segment {
+  padding-top: 9px;
+  padding-bottom: 10px;
+}
+
+.pip-caption-surface .caption-segment:not(:nth-last-child(-n + 2)) {
+  opacity: 0.5;
+  transition: opacity 140ms ease;
+}
+
+.pip-caption-surface .caption-segment:not(:nth-last-child(-n + 2)):hover {
+  opacity: 0.86;
+}
+
+.pip-caption-surface .caption-meta {
+  display: none;
+}
+
+.pip-caption-surface .caption-original,
+.pip-caption-surface .caption-translation {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.pip-caption-surface .caption-original {
+  line-height: 1.34;
+  -webkit-line-clamp: 2;
+}
+
+.pip-caption-surface .caption-translation {
+  margin-top: 4px;
+  line-height: 1.42;
+  -webkit-line-clamp: 2;
+}
+
+.pip-follow-button {
+  position: absolute;
+  right: 17px;
+  bottom: 12px;
+  z-index: 3;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: rgba(26, 26, 28, 0.92);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  color: #e3e3e5;
+  cursor: pointer;
+  font: 600 11px/1 Inter, "Segoe UI", sans-serif;
+}
+
+.pip-follow-button:hover {
+  background: rgba(42, 42, 45, 0.96);
+}
+
+@media (max-width: 640px) {
+  .pip-status,
+  .pip-history-badge {
+    display: none;
+  }
+
+  .pip-opacity-control {
+    grid-template-columns: 58px 28px;
+  }
+
+  .pip-opacity-control > span {
+    display: none;
+  }
+
+  .pip-opacity-control input {
+    width: 58px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .control-caption-surface .caption-original {
+    color: #f0f0f1;
+  }
+
+  .control-caption-surface .caption-translation {
+    color: #a3a3a8;
+  }
+}
